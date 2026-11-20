@@ -1,0 +1,16 @@
+[project]
+name = "IMX"
+description = "IMX (Integrated Management X) (Pronounce as aɪmæks) is the project to make website and schedule management system for tutors"
+readme = "README.md"
+license-files = ["LICENSE"]
+dynamic = ["version"]
+dependencies = [
+    "Django>=6.1.3",
+    "black>=26.10.1"
+]
+classifiers = [
+    "Development Status :: 1 - Planning"
+]
+
+[project.urls]
+Repository = "https://github.com/Fradhyle/IMX.git"
