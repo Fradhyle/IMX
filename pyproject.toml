@@ -7,7 +7,7 @@ dynamic = ["version"]
 dependencies = ["Django"]
 classifiers = ["Development Status :: 1 - Planning"]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = ["black"]
 
 [project.urls]
