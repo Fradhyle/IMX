@@ -12,3 +12,6 @@ dev = ["black"]
 
 [project.urls]
 Repository = "https://github.com/Fradhyle/IMX.git"
+
+[tool.black]
+target-version = ["py314"]
