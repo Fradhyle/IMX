@@ -1,9 +1,10 @@
 [project]
 name = "IMX"
+version = "0.0.0"
 description = "IMX (Integrated Management X) (Pronounce as aɪmæks) is the project to make website and schedule management system for tutors"
 readme = "README.md"
 license-files = ["LICENSE"]
-dynamic = ["version"]
+# dynamic = ["version"]
 dependencies = ["Django"]
 classifiers = ["Development Status :: 1 - Planning"]
 
