@@ -28,7 +28,6 @@ jobs:
       - name: Format Code
         uses: psf/black@stable
         with:
-          use_pyproject: true
           options: "--color"
           src: "."
 
