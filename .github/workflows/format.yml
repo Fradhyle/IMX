@@ -4,17 +4,14 @@ on:
   push:
     branches:
       - main
-  pull_request:
-    branches:
-      - main
+
+permissions:
+  contents: write
 
 jobs:
   format:
     name: Run Black and isort
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
 
     steps:
       - name: Checkout Repository
@@ -22,31 +19,28 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.14"
-
-      - name: Install isort Jupyter Support
-        run: pip install "isort[jupyter]"
-
       - name: Sort Imports
         uses: isort/isort-action@v1.1.1
         with:
+          requirements-files: "pyproject.toml"
           configuration: "--profile black"
 
       - name: Format Code
         uses: psf/black@stable
         with:
-          jupyter: true
-          options: "."
+          use_pyproject: true
+          options: "--color"
+          src: "."
 
-      - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v8.1.1
-        with:
-          commit-message: "Format codes with Black and isort"
-          title: "Code Auto-format"
-          body: "Automatically formatted by Black and isort"
-          branch: "style/auto-format"
-          delete-branch: true
-          base: "main"
+      - name: Commit and Push Changes
+        run: |
+          if git diff --quiet; then
+            echo "No formatting changes needed."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "style: format Python code [skip ci]"
+          git push origin HEAD:${{ github.ref_name }}
